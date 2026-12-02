@@ -5,7 +5,7 @@ package.domain = ir.khorshidfarmod.labreception
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,docx,db
 version = 1.0
-requirements = python3,kivy,sqlite3,python-docx,lxml,arabic-reshaper,python-bidi
+requirements = requirements = python3,kivy,sqlite3,arabic-reshaper,python-bidi
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
