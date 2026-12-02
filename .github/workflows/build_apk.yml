@@ -29,7 +29,12 @@ jobs:
 
       - name: Build APK with Buildozer
         run: |
-          buildozer android debug || (echo "=== LAST ERROR LINES ===" && tail -n 40 .buildozer/logs/*.txt 2>/dev/null; exit 1)
+          set -o pipefail
+          buildozer android debug 2>&1 | tee build_output.log || {
+            echo "================ TAIL OF BUILD OUTPUT ================"
+            tail -n 60 build_output.log
+            exit 1
+          }
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
